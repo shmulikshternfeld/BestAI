@@ -1,0 +1,34 @@
+# .NET Core
+backend/bin/
+backend/obj/
+*.log
+*.userprefs
+*.user
+
+# Angular / Node
+frontend/dist/
+frontend/node_modules/
+frontend/.angular/
+frontend/coverage/
+
+# Frontend Environments Secret Ignorance
+frontend/src/environments/environment.ts
+frontend/src/environments/environment.prod.ts
+frontend/src/environments/environment.development.ts
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.docstates

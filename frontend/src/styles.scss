@@ -1,0 +1,110 @@
+@import 'quill/dist/quill.snow.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* "Future Tech" Dark Theme (Premium Deep Black) */
+        --color-primary-brand: #a78bfa;
+        /* Violet 400 */
+        --color-accent-neon: #34d399;
+        /* Emerald 400 */
+        --color-surface-dark: #121214;
+        --color-surface-light: #e0e0e0;
+        --color-surface-hover: #1f1f22;
+
+        --bg-app: #050505;
+        --text-app: #f8fafc;
+        --text-muted: #8b9bb4;
+    }
+
+    [data-theme='light'] {
+        /* Clean High-Contrast Light Theme */
+        --color-primary-brand: #8b5cf6;
+        /* Violet 500 */
+        --color-accent-neon: #10b981;
+        /* Emerald 500 */
+        --color-surface-dark: #ffffff;
+        --color-surface-light: #1e293b;
+        --color-surface-hover: #f1f5f9;
+
+        --bg-app: #f8fafc;
+        --text-app: #0f172a;
+        --text-muted: #64748b;
+    }
+
+    body {
+        @apply bg-app-bg text-app-text font-sans antialiased transition-colors duration-500;
+        direction: rtl;
+        /* RTL for Israeli Market */
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold tracking-tight;
+    }
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+    @apply bg-surface-dark backdrop-blur-md border border-white shadow-xl;
+}
+
+[data-theme='light'] .glass-panel {
+    @apply bg-white border-slate-200 shadow-md;
+}
+
+.quill-wrapper {
+    .ql-editor {
+        text-align: right;
+        direction: rtl;
+        font-family: inherit;
+        font-size: 1rem;
+    }
+}
+
+/* Fix Tailwind Prose RTL Issues */
+.prose {
+    text-align: right !important;
+    direction: rtl !important;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    blockquote,
+    span,
+    strong,
+    em {
+        text-align: right !important;
+        direction: rtl !important;
+    }
+
+    ul {
+        list-style-type: disc !important;
+        padding-right: 2em !important;
+        padding-left: 0 !important;
+    }
+
+    ol {
+        list-style-type: decimal !important;
+        padding-right: 2em !important;
+        padding-left: 0 !important;
+    }
+
+    li {
+        list-style-position: outside !important;
+        text-align: right !important;
+        direction: rtl !important;
+        margin-bottom: 0.5em;
+    }
+}

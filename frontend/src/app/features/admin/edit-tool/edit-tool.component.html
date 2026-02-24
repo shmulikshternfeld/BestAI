@@ -1,0 +1,152 @@
+<div class="min-h-screen bg-app-bg p-6" dir="rtl">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-app-text mb-6">עריכת כלי AI</h1>
+
+            <form [formGroup]="toolForm" (ngSubmit)="onSubmit()">
+                <!-- Name -->
+                <div class="mb-6">
+                    <label class="block text-app-text font-semibold mb-2">שם הכלי *</label>
+                    <input type="text" formControlName="name"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                        placeholder="לדוגמה: ChatGPT">
+                </div>
+
+                <!-- Slug -->
+                <div class="mb-6">
+                    <label class="block text-app-text font-semibold mb-2">Slug (URL) *</label>
+                    <input type="text" formControlName="slug"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                        placeholder="chatgpt">
+                    <p class="text-sm text-app-text/60 mt-1">לדוגמה: chatgpt, claude-3, midjourney</p>
+                </div>
+
+                <!-- Short Description -->
+                <div class="mb-6">
+                    <label class="block text-app-text font-semibold mb-2">תיאור קצר</label>
+                    <textarea formControlName="shortDescription" rows="2"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                        placeholder="תיאור קצר של הכלי..."></textarea>
+                </div>
+
+                <!-- Full Review -->
+                <div class="mb-8">
+                    <label class="block text-app-text font-semibold mb-2">ביקורת מלאה</label>
+                    <div
+                        class="bg-white text-gray-900 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-600 quill-wrapper">
+                        <quill-editor formControlName="fullReview" placeholder="ביקורת מפורטת על הכלי..."
+                            [styles]="{height: '250px'}"></quill-editor>
+                    </div>
+                </div>
+
+                <!-- Ratings -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-app-text font-semibold mb-2">דירוג כללי (1-5) *</label>
+                        <input type="number" formControlName="globalRating" min="1" max="5"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text">
+                    </div>
+                    <div>
+                        <label class="block text-app-text font-semibold mb-2">דירוג עברית (1-5) *</label>
+                        <input type="number" formControlName="hebrewSupportRating" min="1" max="5"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text">
+                    </div>
+                </div>
+
+                <!-- Category & Pricing -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-app-text font-semibold mb-2">קטגוריה *</label>
+                        <select formControlName="category"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text">
+                            @for (cat of categories; track cat) {
+                            <option [value]="cat">{{cat}}</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-app-text font-semibold mb-2">מודל תמחור *</label>
+                        <select formControlName="pricingModel"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text">
+                            @for (pricing of pricingModels; track pricing) {
+                            <option [value]="pricing">{{pricing}}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Price & Currency -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-app-text font-semibold mb-2">מחיר לחודש (אופציונלי)</label>
+                        <input type="number" formControlName="price" step="0.01" min="0"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                            placeholder="19.99">
+                    </div>
+                    <div>
+                        <label class="block text-app-text font-semibold mb-2">מטבע</label>
+                        <select formControlName="currency"
+                            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text">
+                            @for (curr of currencies; track curr) {
+                            <option [value]="curr">{{curr}}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Image URL -->
+                <div class="mb-6">
+                    <label class="block text-app-text font-semibold mb-2">URL תמונה</label>
+                    <input type="url" formControlName="imageUrl"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                        placeholder="https://example.com/image.png">
+                </div>
+
+                <!-- YouTube URL -->
+                <div class="mb-6">
+                    <label class="block text-app-text font-semibold mb-2">URL סרטון YouTube</label>
+                    <input type="url" formControlName="youTubeVideoUrl"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                        placeholder="https://youtube.com/watch?v=...">
+                </div>
+                <!-- Affiliate URL -->
+                <div class="mb-6">
+                    <label class="block text-app-text font-semibold mb-2">קישור שותף (Affiliate)</label>
+                    <input type="url" formControlName="affiliateUrl"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-app-text"
+                        placeholder="https://...">
+                </div>
+
+                <!-- Usage Guide -->
+                <div class="mb-8">
+                    <label class="block text-app-text font-semibold mb-2">מדריך שימוש</label>
+                    <div
+                        class="bg-white text-gray-900 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-600 quill-wrapper">
+                        <quill-editor formControlName="usageGuide" placeholder="הנחיות לשימוש בכלי..."
+                            [styles]="{height: '250px'}"></quill-editor>
+                    </div>
+                </div>
+
+                <!-- Is Recommended -->
+                <div class="mb-8">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" formControlName="isRecommended" class="w-5 h-5 rounded border-gray-300">
+                        <span class="text-app-text font-semibold">סמן כמומלץ</span>
+                    </label>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-4">
+                    <button type="submit" [disabled]="isSubmitting || toolForm.invalid"
+                        class="px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg font-semibold transition-all">
+                        {{ isSubmitting ? 'שומר...' : 'עדכן כלי' }}
+                    </button>
+                    <button type="button" (click)="cancel()"
+                        class="px-8 py-3 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-white rounded-lg font-semibold transition-all">
+                        ביטול
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

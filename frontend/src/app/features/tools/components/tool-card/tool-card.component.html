@@ -1,0 +1,65 @@
+<article
+  class="group glass-panel rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_var(--color-primary-brand)] transition-all duration-500 h-full flex flex-col relative border-black/5 dark:border-white/5 border hover:border-primary-brand/40 bg-surface-dark">
+  <!-- Image Container -->
+  <div class="relative w-full aspect-video bg-surface-dark">
+    <!-- Using standard img for now to simplify external URL handling in dev, normally use NgOptimizedImage with loader -->
+    <img [src]="tool.imageUrl || 'https://placehold.co/600x400/1e1e24/ffffff?text=AI+Tool'" [alt]="tool.name"
+      class="w-full h-full object-cover">
+
+    <div *ngIf="tool.isRecommended"
+      class="absolute top-3 right-3 bg-gradient-to-r from-accent-neon to-fuchsia-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(188,19,254,0.6)] animate-pulse border border-white/20 backdrop-blur-md">
+      🔥 פרסום ממומן
+    </div>
+  </div>
+
+  <div class="p-6 flex-1 flex flex-col space-y-5">
+    <div class="flex justify-between items-start gap-4">
+      <h3
+        class="text-2xl font-black text-app-text group-hover:bg-clip-text group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-primary-brand group-hover:to-accent-neon transition-all duration-300 leading-tight">
+        {{ tool.name }}
+      </h3>
+      <span
+        class="text-[0.65rem] uppercase font-bold px-2.5 py-1 rounded-full bg-primary-brand/10 border border-primary-brand/30 text-primary-brand whitespace-nowrap">
+        {{ tool.pricingModel }}
+      </span>
+    </div>
+
+    <p class="text-sm text-text-muted leading-relaxed line-clamp-2 flex-grow font-medium">
+      {{ tool.shortDescription }}
+    </p>
+
+    <!-- Ratings Section -->
+    <div
+      class="space-y-3 text-sm bg-slate-100/50 dark:bg-black/30 p-4 rounded-xl border border-black/5 dark:border-white/5">
+      <div class="flex items-center justify-between">
+        <span class="text-text-muted font-semibold">דירוג גלובלי</span>
+        <div class="flex text-amber-400 gap-0.5 drop-shadow-[0_0_2px_rgba(251,191,36,0.3)]">
+          <span *ngFor="let s of getStars(tool.globalRating)">★</span>
+          <span *ngFor="let s of getEmptyStars(tool.globalRating)"
+            class="text-gray-300 dark:text-gray-500 opacity-60 dark:opacity-30">★</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-text-muted font-semibold">תמיכה בעברית</span>
+        <div class="flex text-primary-brand gap-0.5 drop-shadow-[0_0_2px_rgba(0,240,255,0.3)]">
+          <span *ngFor="let s of getStars(tool.hebrewSupportRating)">★</span>
+          <span *ngFor="let s of getEmptyStars(tool.hebrewSupportRating)"
+            class="text-gray-300 dark:text-gray-500 opacity-60 dark:opacity-30">★</span>
+        </div>
+      </div>
+    </div>
+
+    <a [routerLink]="['/tool', tool.slug]"
+      class="block w-full text-center py-3 rounded-xl bg-surface-dark border border-black/5 dark:border-white/5 text-app-text font-bold transition-all duration-300 hover:bg-gradient-to-r hover:from-primary-brand hover:to-accent-neon hover:text-white hover:border-transparent group-hover:shadow-[0_0_20px_rgba(188,19,254,0.3)] relative overflow-hidden">
+      <span class="relative z-10 flex items-center justify-center gap-2">
+        פרטים נוספים
+        <svg xmlns="http://www.w3.org/2000/svg"
+          class="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </span>
+    </a>
+  </div>
+</article>

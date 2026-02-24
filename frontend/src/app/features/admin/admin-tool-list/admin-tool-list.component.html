@@ -1,0 +1,90 @@
+<div class="min-h-screen bg-app-bg p-6" dir="rtl">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-4xl font-bold text-app-text">ניהול כלי AI</h1>
+            <a routerLink="/admin/add"
+                class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all">
+                הוסף כלי חדש +
+            </a>
+        </div>
+
+        @if (tools().length === 0) {
+        <div class="text-center py-12">
+            <p class="text-xl text-app-text/70">אין כלים עדיין. הוסף את הכלי הראשון!</p>
+        </div>
+        } @else {
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-50 dark:bg-gray-700">
+                    <tr>
+                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">שם</th>
+                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">קטגוריה
+                        </th>
+                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">מחיר
+                        </th>
+                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">דירוג
+                            עברית</th>
+                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">מומלץ
+                        </th>
+                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700 dark:text-gray-300">פעולות
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    @for (tool of tools(); track tool.id) {
+                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                @if (tool.imageUrl) {
+                                <img [src]="tool.imageUrl" [alt]="tool.name" class="w-12 h-12 rounded-lg object-cover">
+                                }
+                                <div>
+                                    <div class="font-medium text-app-text">{{ tool.name }}</div>
+                                    <div class="text-sm text-app-text/60">{{ tool.shortDescription }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-app-text">
+                            {{ getCategoryDisplay(tool.category) }}
+                        </td>
+                        <td class="px-6 py-4 text-app-text">
+                            @if (tool.price && tool.currency) {
+                            <span class="font-semibold">{{ tool.price }} {{ tool.currency }}</span>
+                            } @else {
+                            <span class="text-green-600 dark:text-green-400">חינם</span>
+                            }
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-1">
+                                <span class="text-app-text">{{ tool.hebrewSupportRating }}</span>
+                                <span class="text-yellow-500">★</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            @if (tool.isRecommended) {
+                            <span
+                                class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded-full">
+                                מומלץ
+                            </span>
+                            }
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex justify-center gap-2">
+                                <a [routerLink]="['/admin/edit', tool.id]"
+                                    class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-all">
+                                    ערוך
+                                </a>
+                                <button (click)="deleteTool(tool)"
+                                    class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm transition-all">
+                                    מחק
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+</div>

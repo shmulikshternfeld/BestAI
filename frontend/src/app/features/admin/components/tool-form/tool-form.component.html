@@ -1,0 +1,147 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="max-w-4xl mx-auto p-8 glass-panel rounded-2xl space-y-6">
+    <h2 class="text-3xl font-bold text-white mb-6 border-b border-white/10 pb-4">הוספת כלי AI חדש</h2>
+
+    <!-- General Info -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">שם הכלי *</label>
+            <input type="text" formControlName="name"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand focus:ring-1 focus:ring-primary-brand outline-none transition-all text-white placeholder-gray-600"
+                placeholder="לדוגמה: ChatGPT">
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">Slug (URL) *</label>
+            <input type="text" formControlName="slug"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-gray-400"
+                placeholder="chatgpt">
+        </div>
+    </div>
+
+    <!-- Short Description -->
+    <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-300">תיאור קצר (עד 150 תווים) *</label>
+        <textarea formControlName="shortDescription" rows="3"
+            class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-white resize-none"
+            placeholder="תיאור קצר של הכלי..."></textarea>
+        <div class="text-xs text-right text-gray-500">
+            {{ form.get('shortDescription')?.value?.length || 0 }}/150
+        </div>
+    </div>
+
+    <!-- Full Review -->
+    <div class="space-y-2 mb-6">
+        <label class="block text-sm font-medium text-gray-300">ביקורת מלאה</label>
+        <div class="bg-white text-gray-900 rounded-lg overflow-hidden border border-white/10 quill-wrapper">
+            <quill-editor formControlName="fullReview" placeholder="ביקורת מפורטת על הכלי..."
+                [styles]="{height: '250px'}"></quill-editor>
+        </div>
+    </div>
+
+    <!-- Category & Pricing Model -->
+    <div class="grid grid-cols-2 gap-6">
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">קטגוריה *</label>
+            <select formControlName="category"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand text-white [&>option]:bg-gray-900">
+                <option value="Chat">Chat</option>
+                <option value="Image">Image</option>
+                <option value="Video">Video</option>
+                <option value="Coding">Coding</option>
+                <option value="Productivity">Productivity</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Design">Design</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">מודל תמחור *</label>
+            <select formControlName="pricingModel"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand text-white [&>option]:bg-gray-900">
+                <option value="Free">Free</option>
+                <option value="Freemium">Freemium</option>
+                <option value="Paid">Paid</option>
+                <option value="Trial">Trial</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Price & Currency -->
+    <div class="grid grid-cols-2 gap-6">
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">מחיר לחודש (אופציונלי)</label>
+            <input type="number" formControlName="price" step="0.01" min="0"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-white"
+                placeholder="19.99">
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">מטבע</label>
+            <select formControlName="currency"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand text-white [&>option]:bg-gray-900">
+                <option value="USD">USD</option>
+                <option value="ILS">ILS</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Ratings -->
+    <div class="grid grid-cols-2 gap-6">
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">דירוג כללי (1-5) *</label>
+            <input type="number" formControlName="globalRating" min="1" max="5"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-white">
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-gray-300">דירוג עברית (1-5) *</label>
+            <input type="number" formControlName="hebrewSupportRating" min="1" max="5"
+                class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-white">
+        </div>
+    </div>
+
+    <!-- Media URLs -->
+    <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-300">URL תמונה</label>
+        <input type="url" formControlName="imageUrl"
+            class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-white"
+            placeholder="https://example.com/image.png">
+    </div>
+
+    <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-300">YouTube URL</label>
+        <input type="url" formControlName="youTubeVideoUrl"
+            class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand text-white"
+            placeholder="https://youtube.com/watch?v=...">
+    </div>
+
+    <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-300">קישור שותף (Affiliate)</label>
+        <input type="url" formControlName="affiliateUrl"
+            class="w-full px-4 py-2 rounded-lg bg-black/20 border border-white/10 focus:border-primary-brand outline-none text-white"
+            placeholder="https://...">
+    </div>
+
+    <!-- Usage Guide -->
+    <div class="space-y-2 mb-6">
+        <label class="block text-sm font-medium text-gray-300">מדריך שימוש</label>
+        <div class="bg-white text-gray-900 rounded-lg overflow-hidden border border-white/10 quill-wrapper">
+            <quill-editor formControlName="usageGuide" placeholder="הנחיות לשימוש בכלי..."
+                [styles]="{height: '250px'}"></quill-editor>
+        </div>
+    </div>
+
+    <!-- Is Recommended -->
+    <div class="flex items-center gap-3">
+        <input type="checkbox" formControlName="isRecommended" id="recommended"
+            class="w-5 h-5 rounded border-white/10 bg-black/20">
+        <label for="recommended" class="text-sm font-medium text-gray-300 cursor-pointer">סמן כמומלץ</label>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="form.invalid"
+        class="w-full py-3 rounded-lg bg-primary-brand hover:bg-primary-brand/90 text-black font-bold text-lg shadow-lg shadow-primary-brand/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed mt-8">
+        שמור כלי חדש
+    </button>
+</form>
